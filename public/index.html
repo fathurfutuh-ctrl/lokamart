@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LokaMart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14284b;--orange:#e2641a;--cream:#fff6ea;--ink:#1b2438;--mute:#6b7488;--line:#ecdfce;--card:#fff;--ok:#2f8f5b}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#e9dfd1;color:var(--ink);font-size:14px}
+#app{max-width:430px;min-height:100vh;margin:0 auto;background:var(--cream);position:relative;padding-bottom:70px}
+header{background:var(--navy);color:#fff;padding:16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:16px}
+header .brand{font-family:'Source Serif 4',Georgia,serif;font-size:20px}
+.back{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+main{padding:14px}
+h2{font-size:14px;margin:16px 0 8px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;margin-bottom:10px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;padding:12px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;margin-top:8px}
+.btn.pri{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.sm{width:auto;padding:6px 12px;margin:0;font-size:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:none;padding:7px 14px;border-radius:99px;border:0;background:var(--navy);color:#fff;font-size:12px;font-weight:600}
+.chip.on{background:var(--orange)}
+.promo{background:var(--orange);color:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;flex-direction:column;gap:2px}
+.row{display:flex;gap:10px;overflow-x:auto}
+.shop{flex:none;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.shop small,.card small,.muted{color:var(--mute);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.ph{background:#f2d9b8;border-radius:8px;display:grid;place-items:center;font:700 28px 'Source Serif 4',serif;color:var(--orange);aspect-ratio:4/3}
+.ph.big{aspect-ratio:16/10;border-radius:0;margin:-14px -14px 12px;font-size:44px}
+.price{color:var(--orange);font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.box.line{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sum .tot{font-weight:700;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--navy);background:#fff;font-weight:700}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6}
+nav button{flex:1;padding:12px 0;background:none;border:0;border-top:3px solid transparent;color:var(--mute);font-size:12px;font-weight:600}
+nav button.on{color:var(--orange);border-top-color:var(--orange)}
+.steps{margin:8px 0 4px}
+.steps div{display:flex;gap:8px;padding:3px 0;color:var(--mute)}
+.steps .done{color:var(--ink)}
+.steps .now{color:var(--orange);font-weight:700}
+.badge{background:#fde7d6;color:var(--orange);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats .box{text-align:center;margin:0}
+.stats b{display:block;font-size:17px}
+.logo{font-family:'Source Serif 4',serif;font-size:34px;color:#fff;text-align:center}
+.hero{background:var(--navy);color:#fff;margin:-14px -14px 16px;padding:36px 20px 26px;text-align:center}
+.ph{overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb{width:46px;height:46px;border-radius:8px;overflow:hidden;background:#f2d9b8;display:grid;place-items:center;font:700 20px 'Source Serif 4',serif;color:var(--orange);flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#f2d9b8;display:grid;place-items:center;font:700 26px 'Source Serif 4',serif;color:var(--orange);flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.rpwrap{position:relative}.rpwrap span{position:absolute;left:12px;top:11px;color:var(--mute)}.rpwrap input{padding-left:40px}
+.imgrow{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.badge.bad{background:#fbe0e0;color:#b3261e}.badge.ok{background:#e1f3e8;color:var(--ok)}
+.tip{border-left:4px solid var(--orange)}.tip.warn{border-left-color:#b3261e}.tip.top{border-left-color:var(--ok)}
+.rs{flex-basis:100%;display:flex;gap:8px;align-items:center;border-top:1px dashed var(--line);padding-top:8px}
+.qty button:disabled{opacity:.4;cursor:not-allowed}
+.in{color:var(--ok)}.out{color:#b3261e}
+.opt{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);margin:8px 0 0}.opt input{width:auto;margin:0}
+.stats.fin b{font-size:13px}.stats.fin .box{padding:10px 6px}
+.bar{height:6px;border-radius:4px;background:var(--line);margin-top:4px}.bar i{display:block;height:100%;border-radius:4px}
+.bar.in i{background:var(--ok)}.bar.out i{background:#b3261e}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;z-index:9}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+const fmtNum = (v) => { const d = String(v ?? '').replace(/\D/g, '').replace(/^0+/, ''); return d ? Number(d).toLocaleString('id-ID') : ''; };
+const unfmt = (v) => String(v ?? '').replace(/\D/g, '');
+const stockBadge = (n) => n === 0 ? '<span class="badge bad">Habis</span>'
+  : n <= 5 ? `<span class="badge">Sisa ${n}</span>` : `<span class="badge ok">Stok ${n}</span>`;
+const imgBox = (url, letter, cls = 'ph') => url
+  ? `<div class="${cls}"><img src="${esc(url)}" alt="" loading="lazy"></div>`
+  : `<div class="${cls}">${esc(letter)}</div>`;
+
+// pilih gambar, kecilkan di browser (maks 900px), lalu unggah ke server
+function pickImage(max = 900) {
+  return new Promise((resolve, reject) => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp';
+    inp.onchange = () => {
+      const f = inp.files[0]; if (!f) return resolve(null);
+      const u = URL.createObjectURL(f), img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u); resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => reject(new Error('File harus berupa gambar JPG, PNG, atau WebP'));
+      img.src = u;
+    };
+    inp.click();
+  });
+}
+async function uploadImage() {
+  const data = await pickImage(); if (!data) return null;
+  return (await api('/upload', { method: 'POST', body: { data } })).url;
+}
+const S = { token: localStorage.getItem('lm_token'), user: JSON.parse(localStorage.getItem('lm_user') || 'null'),
+  favs: [], voucher: null, filter: { q: '', category: '', sort: '' }, authMode: 'login', editing: null, hist: [] };
+
+async function api(path, { method = 'GET', body } = {}) {
+  const r = await fetch('/api' + path, {
+    method,
+    headers: { 'Content-Type': 'application/json', ...(S.token ? { Authorization: 'Bearer ' + S.token } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && S.token) logout();
+  if (!r.ok) throw new Error(d.error || 'Gagal memuat data');
+  return d;
+}
+let tt;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); }
+const safe = (fn) => async (...a) => { try { await fn(...a); } catch (e) { toast(e.message); } };
+
+function screen(title, body, { back, active, brand } = {}) {
+  const tabs = S.user && S.user.role === 'umkm'
+    ? [['dashboard', 'Dashboard'], ['products', 'Produk'], ['finance', 'Keuangan'], ['profile', 'Profil']]
+    : [['home', 'Beranda'], ['orders', 'Pesanan'], ['cart', 'Keranjang'], ['finance', 'Keuangan'], ['profile', 'Profil']];
+  // Halaman utama (tab) disimpan sebagai riwayat agar tombol kembali menuju halaman sebelumnya
+  if (!back && active) {
+    const at = S.hist.indexOf(active);
+    if (at >= 0) S.hist.length = at + 1; else S.hist.push(active);
+    back = 'goBack()';
+  }
+  $('#app').innerHTML = `<header>${back ? `<button class="back" aria-label="Kembali" onclick="${back}">‹</button>` : ''}
+    <h1 class="${brand ? 'brand' : ''}">${esc(title)}</h1></header><main>${body}</main>
+    ${active ? `<nav>${tabs.map(([k, l]) => `<button class="${active === k ? 'on' : ''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>` : ''}`;
+  window.scrollTo(0, 0);
+}
+
+// ---------- masuk / daftar ----------
+function auth() {
+  const reg = S.authMode === 'register';
+  screen(reg ? 'Daftar' : 'Masuk atau Daftar', `
+    <div class="hero"><div class="logo">LokaMart</div><p>Dukung UMKM, belanja produk lokal</p></div>
+    ${reg ? '<label>Nama lengkap</label><input id="name" autocomplete="name"><label>Alamat</label><input id="address" autocomplete="street-address">' : ''}
+    <label>Email</label><input id="email" type="email" autocomplete="email" placeholder="nama@email.com">
+    <label>Kata sandi</label><input id="password" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="Minimal 6 karakter">
+    ${reg ? `<label>Daftar sebagai</label><select id="role" onchange="$('#shopWrap').hidden=this.value!=='umkm'"><option value="konsumen">Konsumen</option><option value="umkm">Pelaku UMKM</option></select>
+      <div id="shopWrap" hidden><label>Nama warung</label><input id="shop_name"></div>
+      <button class="btn pri" onclick="doRegister()">Daftar sekarang</button>`
+    : `<button class="btn dark" onclick="doLogin('konsumen')">Masuk sebagai Konsumen</button>
+      <button class="btn pri" onclick="doLogin('umkm')">Masuk sebagai Pelaku UMKM</button>`}
+    <p class="muted" style="text-align:center;margin-top:14px">${reg ? 'Sudah punya akun?' : 'Belum punya akun?'}
+      <a href="#" onclick="S.authMode='${reg ? 'login' : 'register'}';auth();return false" style="color:var(--orange);font-weight:700">${reg ? 'Masuk' : 'Daftar sekarang'}</a></p>`, { back: reg ? "S.authMode='login';auth()" : '' });
+}
+function setSession(d) {
+  S.token = d.token; S.user = d.user;
+  localStorage.setItem('lm_token', d.token); localStorage.setItem('lm_user', JSON.stringify(d.user));
+}
+const doLogin = safe(async (role) => {
+  setSession(await api('/auth/login', { method: 'POST', body: { email: $('#email').value, password: $('#password').value, role } }));
+  await boot();
+});
+const doRegister = safe(async () => {
+  const v = (id) => ($('#' + id) ? $('#' + id).value : '');
+  setSession(await api('/auth/register', { method: 'POST', body: {
+    name: v('name'), email: v('email'), password: v('password'), address: v('address'), role: v('role'), shop_name: v('shop_name') } }));
+  await boot();
+});
+function logout() {
+  localStorage.removeItem('lm_token'); localStorage.removeItem('lm_user');
+  S.token = null; S.user = null; S.authMode = 'login'; S.hist = []; S.editing = null; auth();
+}
+
+// ---------- navigasi ----------
+function go(tab) {
+  if (tab === 'home' && S.user?.role === 'umkm') tab = 'dashboard'; // UMKM tidak punya Beranda
+  ({ home, orders, cart, profile, finance, dashboard, products: manage })[tab]().catch((e) => toast(e.message));
+}
+function goBack() {
+  if (S.hist.length > 1) { S.hist.pop(); return go(S.hist[S.hist.length - 1]); }
+  // Sudah di halaman awal: halaman sebelumnya adalah layar masuk
+  if (confirm('Keluar dari akun dan kembali ke halaman masuk?')) logout();
+}
+async function boot() {
+  S.hist = [];
+  if (!S.token) return auth();
+  S.favs = await api('/favorites').catch(() => []);
+  S.user.role === 'umkm' ? dashboard() : home();
+}
+
+// ---------- beranda ----------
+async function home() {
+  const [shops, vs] = await Promise.all([api('/shops'), api('/vouchers')]);
+  const f = S.filter;
+  screen('LokaMart', `
+    <input id="q" type="search" placeholder="Cari produk UMKM..." value="${esc(f.q)}" oninput="setQ(this.value)">
+    <div class="chips">
+      ${['Makanan', 'Minuman', 'Kerajinan', 'Lainnya'].map((c) => `<button class="chip ${f.category === c ? 'on' : ''}" onclick="setFilter('category','${c}')">${c}</button>`).join('')}
+      <button class="chip ${f.sort === 'price' ? 'on' : ''}" onclick="setFilter('sort','price')">Harga terendah</button>
+      <button class="chip ${f.sort === 'near' ? 'on' : ''}" onclick="setFilter('sort','near')">Dekat saya</button>
+    </div>
+    ${vs[0] ? `<div class="promo"><b>Promo &amp; Voucher</b><span>Pakai kode ${esc(vs[0].code)}, hemat ${rp(vs[0].discount)}</span></div>` : ''}
+    <h2>UMKM terdekat</h2>
+    <div class="row">${shops.map((s) => `<div class="shop"><b>${esc(s.name)}</b><br><small>${s.distance_km} km</small></div>`).join('')}</div>
+    <h2>Produk UMKM</h2><div id="grid" class="grid"></div>`, { active: 'home', brand: true });
+  loadProducts();
+}
+let qt;
+function setQ(v) { S.filter.q = v; clearTimeout(qt); qt = setTimeout(loadProducts, 300); }
+function setFilter(k, v) { S.filter[k] = S.filter[k] === v ? '' : v; go('home'); }
+const loadProducts = safe(async () => {
+  const f = S.filter, qs = new URLSearchParams({ q: f.q, category: f.category, sort: f.sort });
+  const list = await api('/products?' + qs);
+  $('#grid').innerHTML = list.length ? list.map((p) => `
+    <div class="card" tabindex="0" onclick="product(${p.id})" onkeydown="if(event.key==='Enter')product(${p.id})">
+      ${imgBox(p.image, p.name[0])}<b>${esc(p.name)}</b>
+      <small>${p.rating ? '★ ' + p.rating : 'Belum ada ulasan'} · ${esc(p.shop_name)}</small>${p.in_stock ? '' : '<small style="color:#b3261e;font-weight:600">Stok habis</small>'}
+      <span class="price">${rp(p.price)}</span></div>`).join('')
+    : '<p class="muted">Produk tidak ditemukan. Coba kata kunci lain.</p>';
+});
+
+// ---------- detail produk ----------
+const product = safe(async (id) => {
+  const p = await api('/products/' + id);
+  const fav = S.favs.includes(p.id);
+  screen('Detail Produk', `
+    ${imgBox(p.image, p.name[0], 'ph big')}
+    <h2 style="font-size:18px;margin:0">${esc(p.name)}</h2>
+    <div class="price" style="font-size:18px;margin:4px 0">${rp(p.price)}</div>
+    <p class="muted">${p.rating ? `Rating ${p.rating} dari ${p.review_count} ulasan` : 'Belum ada ulasan'}</p>
+    <p style="margin:8px 0">${esc(p.description)}</p>
+    <div class="box"><b>${esc(p.shop_name)}</b><br><small class="muted">${esc(p.shop_address)} · ${p.distance_km} km dari Anda</small></div>
+    <div class="box"><b>Ulasan pembeli</b>${p.reviews.length ? p.reviews.map((r) => `<p style="margin-top:6px"><small class="muted">${esc(r.name)} · ${'★'.repeat(r.rating)}</small><br>${esc(r.comment)}</p>`).join('') : '<p class="muted">Jadilah pembeli pertama.</p>'}</div>
+    ${S.user.role === 'konsumen' ? `<div style="display:flex;gap:8px"><button class="btn" onclick="toggleFav(${p.id})">${fav ? '♥ Favorit' : '♡ Favorit'}</button>
+      ${p.in_stock ? `<button class="btn pri" onclick="addCart(${p.id})">Tambah ke Keranjang</button>` : '<button class="btn" disabled>Stok habis</button>'}</div>` : ''}`, { back: 'go("home")', active: 'home' });
+});
+const toggleFav = safe(async (id) => {
+  const r = await api('/favorites/' + id, { method: 'POST' });
+  S.favs = r.favorite ? [...S.favs, id] : S.favs.filter((x) => x !== id);
+  product(id);
+});
+const addCart = safe(async (id) => { await api('/cart', { method: 'POST', body: { product_id: id } }); toast('Masuk ke keranjang'); });
+
+// ---------- keranjang & checkout ----------
+async function cart() {
+  const items = await api('/cart');
+  if (!items.length) return screen('Keranjang & Checkout', '<p class="muted" style="margin:30px 0;text-align:center">Keranjang masih kosong.<br>Pilih produk UMKM favoritmu dulu.</p><button class="btn pri" onclick="go(\'home\')">Mulai belanja</button>', { active: 'cart' });
+  const me = await api('/me');
+  const sub = items.reduce((s, i) => s + i.price * i.qty, 0), ship = 10000;
+  let disc = 0;
+  if (S.voucher) { try { disc = (await api(`/vouchers/${S.voucher}?subtotal=${sub}`)).discount; } catch { S.voucher = null; toast('Voucher tidak berlaku'); } }
+  screen('Keranjang & Checkout', `
+    ${items.map((i) => `<div class="box line"><div style="display:flex;gap:10px;align-items:center">${imgBox(i.image, i.name[0], 'thumb')}<div><b>${esc(i.name)}</b><br><span class="price">${rp(i.price)}</span></div></div>
+      <div class="qty"><button aria-label="Kurangi" onclick="setQty(${i.product_id},${i.qty - 1})">−</button>${i.qty}<button aria-label="Tambah" ${i.qty >= i.stock ? 'disabled' : ''} onclick="setQty(${i.product_id},${i.qty + 1})">+</button></div></div>`).join('')}
+    <div class="box"><small class="muted">Alamat pengiriman</small><br>${esc(me.address) || '<span class="muted">Belum diisi. Ubah di Profil.</span>'}</div>
+    <div class="box"><small class="muted">Pengiriman</small><br>Reguler 2–3 hari · ${rp(ship)}</div>
+    <div class="box"><small class="muted">Metode pembayaran</small>
+      <label class="opt"><input type="radio" name="pm" value="QRIS" ${S.pay === 'QRIS' ? 'checked' : ''} onchange="S.pay=this.value;go('cart')"> QRIS</label>
+      <label class="opt"><input type="radio" name="pm" value="TUNAI" ${S.pay === 'TUNAI' ? 'checked' : ''} onchange="S.pay=this.value;go('cart')"> Tunai (bayar saat barang tiba)</label>
+      ${S.pay === 'TUNAI' ? '<small class="muted" style="display:block;margin-top:6px">Bayar langsung ke penjual atau kurir saat pesanan sampai. Pesanan langsung diproses penjual.</small>' : ''}</div>
+    <label>Kode voucher</label><div style="display:flex;gap:8px"><input id="vc" value="${esc(S.voucher || '')}" placeholder="HEMAT10"><button class="btn sm dark" style="height:42px" onclick="S.voucher=$('#vc').value.trim().toUpperCase()||null;go('cart')">Pakai</button></div>
+    <div class="box sum"><div><span>Subtotal</span><span>${rp(sub)}</span></div><div><span>Ongkir</span><span>${rp(ship)}</span></div>
+      <div><span>Voucher</span><span>-${rp(disc)}</span></div><div class="tot"><span>Total</span><span>${rp(sub + ship - disc)}</span></div></div>
+    <button class="btn pri" onclick="checkout()">${S.pay === 'TUNAI' ? 'Buat pesanan (bayar tunai)' : 'Bayar sekarang'}</button>`, { active: 'cart' });
+}
+const setQty = safe(async (pid, qty) => { await api('/cart/' + pid, { method: 'PUT', body: { qty } }); cart(); });
+const checkout = safe(async () => {
+  const o = await api('/checkout', { method: 'POST', body: { voucher: S.voucher, payment_method: S.pay } });
+  if (o.payment_method === 'QRIS') await api(`/orders/${o.id}/pay`, { method: 'POST' }); // simulasi QRIS berhasil
+  S.voucher = null;
+  toast(o.payment_method === 'TUNAI' ? 'Pesanan dibuat. Siapkan uang tunai saat barang tiba.' : 'Pembayaran berhasil');
+  orders();
+});
+
+// ---------- status pesanan ----------
+const STEPS = [['menunggu_pembayaran', 'Menunggu pembayaran'], ['diproses', 'Diproses penjual'], ['dikirim', 'Dikirim'], ['selesai', 'Selesai']];
+async function orders() {
+  const list = await api('/orders');
+  screen('Status Pesanan', `${list.length ? list.map((o) => {
+    const steps = o.status === 'dibatalkan' ? [] : (o.payment_method === 'TUNAI' ? STEPS.slice(1) : STEPS), at = steps.findIndex((s) => s[0] === o.status);
+    return `<div class="box"><b>Pesanan ${esc(o.code)}</b><br><small class="muted">${esc(o.items)} · ${rp(o.total)} · ${o.payment_method === 'TUNAI' ? 'Tunai' : 'QRIS'}</small>
+      ${o.status === 'dibatalkan' ? `<p style="margin:8px 0"><span class="badge bad">Dibatalkan${o.cancelled_by === 'umkm' ? ' oleh penjual' : ''}</span>${o.cancel_reason ? `<br><small class="muted">Alasan: ${esc(o.cancel_reason)}</small>` : ''}</p>` : ''}<div class="steps">${steps.map((s, i) => `<div class="${i < at || o.status === 'selesai' ? 'done' : i === at ? 'now' : ''}"><span>${i < at || o.status === 'selesai' ? '✓' : i === at ? '●' : '○'}</span>${s[1]}</div>`).join('')}</div>
+      ${o.status === 'menunggu_pembayaran' ? `<button class="btn pri" onclick="payOrder(${o.id})">Bayar sekarang</button>` : ''}
+      ${['menunggu_pembayaran', 'diproses'].includes(o.status) ? `<button class="btn" onclick="cancelOrder(${o.id})">Batalkan pesanan</button>` : ''}
+      ${o.status === 'dikirim' ? `<button class="btn dark" onclick="completeOrder(${o.id})">${o.payment_method === 'TUNAI' ? 'Barang diterima &amp; tunai sudah dibayar' : 'Pesanan sudah diterima'}</button>` : ''}</div>`;
+  }).join('') : '<p class="muted" style="margin:30px 0;text-align:center">Belum ada pesanan.</p>'}
+    <button class="btn" onclick="go('home')">Belanja lagi</button>`, { active: 'orders' });
+}
+const cancelOrder = safe(async (id) => {
+  const reason = prompt('Alasan pembatalan (boleh dikosongkan):'); if (reason === null) return;
+  const r = await api(`/orders/${id}/cancel`, { method: 'POST', body: { reason } });
+  toast(r.refunded ? 'Pesanan dibatalkan, dana tercatat dikembalikan' : 'Pesanan dibatalkan'); orders();
+});
+const payOrder = safe(async (id) => { await api(`/orders/${id}/pay`, { method: 'POST' }); orders(); });
+const completeOrder = safe(async (id) => { await api(`/orders/${id}/complete`, { method: 'POST' }); orders(); });
+
+// ---------- profil ----------
+async function profile() {
+  const me = await api('/me');
+  screen('Profil Saya', `
+    <div class="box imgrow">${imgBox(me.avatar, me.name[0], 'avatar')}<div style="flex:1"><b>${esc(me.name)}</b><br><small class="muted">${esc(me.email)} · ${me.role === 'umkm' ? 'Pelaku UMKM' : 'Konsumen'}</small>${me.shop_name ? `<br><small class="muted">Warung: ${esc(me.shop_name)}</small>` : ''}</div><button class="btn sm" onclick="changeAvatar()">Ganti foto</button></div>
+    <button class="btn dark" style="margin:0 0 10px" onclick="editProfile()">Ubah profil</button>
+    <div class="box line"><div><small class="muted">Alamat</small><br>${esc(me.address) || '-'}</div><button class="btn sm" onclick="editProfile()">Ubah</button></div>
+    ${me.role === 'konsumen' ? '<button class="btn" onclick="go(\'orders\')">Riwayat transaksi</button>' : '<button class="btn pri" onclick="dashboard()">Buka dashboard UMKM</button>'}
+    <button class="btn" onclick="logout()">Keluar</button>`, { active: 'profile' });
+}
+const changeAvatar = safe(async () => {
+  const url = await uploadImage(); if (!url) return;
+  await api('/me', { method: 'PUT', body: { avatar: url } });
+  S.user.avatar = url; localStorage.setItem('lm_user', JSON.stringify(S.user));
+  toast('Foto profil diperbarui'); profile();
+});
+const editProfile = safe(async () => {
+  const me = await api('/me'), umkm = me.role === 'umkm';
+  screen('Ubah Profil', `
+    <label>Nama lengkap</label><input id="ep_name" value="${esc(me.name)}" maxlength="100" autocomplete="name">
+    <label>Email</label><input value="${esc(me.email)}" disabled>
+    <label>Alamat</label><input id="ep_addr" value="${esc(me.address)}" maxlength="255" autocomplete="street-address">
+    ${umkm ? `<h2>Data warung</h2>
+      <label>Nama warung</label><input id="ep_shop" value="${esc(me.shop_name)}" maxlength="100">
+      <label>Alamat warung</label><input id="ep_shopaddr" value="${esc(me.shop_address)}" maxlength="255">` : ''}
+    <button class="btn pri" onclick="saveProfile()">Simpan perubahan</button>
+    <h2>Keamanan akun</h2>
+    <button class="btn" onclick="changeEmail()">Ganti email</button>
+    <button class="btn" onclick="changePassword()">Ganti kata sandi</button>
+    <button class="btn" style="border-color:var(--line);color:var(--mute)" onclick="go('profile')">Batal</button>`, { back: "go('profile')", active: 'profile' });
+});
+function changeEmail() {
+  screen('Ganti Email', `
+    <label>Email baru</label><input id="ce_email" type="email" autocomplete="email" placeholder="nama@email.com">
+    <label>Kata sandi saat ini</label><input id="ce_pw" type="password" autocomplete="current-password">
+    <button class="btn pri" onclick="saveEmail()">Simpan email</button>
+    <button class="btn" onclick="editProfile()">Batal</button>`, { back: 'editProfile()', active: 'profile' });
+}
+const saveEmail = safe(async () => {
+  const r = await api('/me/email', { method: 'PUT', body: { email: $('#ce_email').value, current_password: $('#ce_pw').value } });
+  S.user.email = r.email; localStorage.setItem('lm_user', JSON.stringify(S.user));
+  toast('Email diperbarui'); editProfile();
+});
+function changePassword() {
+  screen('Ganti Kata Sandi', `
+    <label>Kata sandi saat ini</label><input id="cp_old" type="password" autocomplete="current-password">
+    <label>Kata sandi baru</label><input id="cp_new" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter">
+    <label>Ulangi kata sandi baru</label><input id="cp_new2" type="password" autocomplete="new-password">
+    <button class="btn pri" onclick="savePassword()">Simpan kata sandi</button>
+    <button class="btn" onclick="editProfile()">Batal</button>`, { back: 'editProfile()', active: 'profile' });
+}
+const savePassword = safe(async () => {
+  if ($('#cp_new').value !== $('#cp_new2').value) throw new Error('Kata sandi baru dan pengulangannya tidak sama');
+  await api('/me/password', { method: 'PUT', body: { current_password: $('#cp_old').value, new_password: $('#cp_new').value } });
+  toast('Kata sandi diganti'); editProfile();
+});
+const saveProfile = safe(async () => {
+  const body = { name: $('#ep_name').value, address: $('#ep_addr').value };
+  if ($('#ep_shop')) { body.shop_name = $('#ep_shop').value; body.shop_address = $('#ep_shopaddr').value; }
+  const r = await api('/me', { method: 'PUT', body });
+  S.user = { ...S.user, ...r.user }; localStorage.setItem('lm_user', JSON.stringify(S.user));
+  toast('Profil diperbarui'); profile();
+});
+const editAddress = safe(async () => {
+  const a = prompt('Alamat pengiriman baru:'); if (a === null) return;
+  await api('/me', { method: 'PUT', body: { address: a } }); profile();
+});
+
+// ---------- dashboard UMKM ----------
+const dashboard = safe(async () => {
+  const d = await api('/shop/dashboard');
+  screen('Dashboard ' + d.shop.name, `
+    <div class="stats"><div class="box"><small class="muted">Terjual</small><b>${d.terjual}</b></div>
+      <div class="box"><small class="muted">Pesanan masuk</small><b>${d.masuk}</b></div>
+      <div class="box"><small class="muted">Pendapatan</small><b>${rp(d.pendapatan)}</b></div></div>
+    <h2>Saran untuk toko Anda</h2>
+    ${d.saran.length ? d.saran.map((s) => `<div class="box tip ${s.type}">${esc(s.text)}</div>`).join('') : '<p class="muted">Tambahkan produk dan stok untuk mendapat saran.</p>'}
+    <h2>Produk terlaris (30 hari terakhir)</h2>
+    ${d.terlaris.length ? d.terlaris.map((p, i) => `<div class="box line"><div style="display:flex;gap:10px;align-items:center">${imgBox(p.image, p.name[0], 'thumb')}<span>${i + 1}. ${esc(p.name)}</span></div><b>${p.terjual_30} terjual</b></div>`).join('') : '<p class="muted">Belum ada penjualan.</p>'}
+    <h2>Pesanan masuk</h2>
+    ${d.orders.length ? d.orders.map((o) => `<div class="box line"><div><b>${esc(o.code)}</b><br><small class="muted">${esc(o.items)} · ${o.status === 'dibatalkan' ? 'Dibatalkan' + (o.cancel_reason ? ': ' + esc(o.cancel_reason) : '') : o.payment_method === 'TUNAI' ? 'Tunai, ' + (o.status === 'selesai' ? 'sudah diterima' : 'tagih saat tiba') : 'QRIS, lunas'}</small></div>
+      ${o.status === 'diproses' ? `<span style="display:flex;gap:6px"><button class="btn sm pri" onclick="advance(${o.id})">Kirim</button><button class="btn sm" onclick="sellerCancel(${o.id})">Tolak</button></span>` : o.status === 'dikirim' && o.payment_method === 'TUNAI' ? `<button class="btn sm pri" onclick="advance(${o.id})">Tunai diterima</button>` : `<span class="badge ${o.status === 'dibatalkan' ? 'bad' : ''}">${o.status === 'dikirim' ? 'Dikirim' : o.status === 'dibatalkan' ? 'Dibatalkan' : 'Selesai'}</span>`}</div>`).join('') : '<p class="muted">Belum ada pesanan masuk.</p>'}`, { active: 'dashboard' });
+});
+const sellerCancel = safe(async (id) => {
+  const reason = prompt('Alasan menolak pesanan (akan dilihat pembeli):'); if (reason === null) return;
+  const r = await api(`/shop/orders/${id}/cancel`, { method: 'POST', body: { reason } });
+  toast(r.refunded ? 'Pesanan ditolak, dana dikembalikan ke pembeli' : 'Pesanan dibatalkan'); dashboard();
+});
+const advance = safe(async (id) => { const r = await api(`/shop/orders/${id}/advance`, { method: 'POST' }); toast(r.status === 'selesai' ? 'Tunai diterima, tercatat di keuangan' : 'Pesanan dikirim'); dashboard(); });
+
+// ---------- produk UMKM ----------
+const costFmt = (v) => (unfmt(v) === '' ? '' : Number(unfmt(v)).toLocaleString('id-ID')); // boleh bernilai 0
+const manage = safe(async () => {
+  const d = await api('/shop/dashboard');
+  window._prods = d.products;
+  screen('Produk Saya', `
+    <button class="btn pri" style="margin:0 0 12px" onclick="S.editing=null;prodForm()">Tambah produk</button>
+    ${d.products.length ? d.products.map((p) => `<div class="box line" style="flex-wrap:wrap"><div style="display:flex;gap:10px;align-items:center">${imgBox(p.image, p.name[0], 'thumb')}<span>${esc(p.name)}<br><small class="price">${rp(p.price)}</small></span></div>
+      <span><button class="btn sm" onclick="editProd(${p.id})">Ubah</button> <button class="btn sm" onclick="delProd(${p.id})">Hapus</button></span>
+      <div class="rs" style="flex-wrap:wrap"><span style="flex-basis:100%">${stockBadge(p.stock)}</span>
+        <input id="rs_${p.id}" type="number" min="1" inputmode="numeric" placeholder="Jumlah" aria-label="Jumlah tambahan stok ${esc(p.name)}" style="flex:1;min-width:0;margin:0">
+        <input id="rc_${p.id}" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="Harga beli/unit" aria-label="Harga beli per unit ${esc(p.name)}" style="flex:2;min-width:0;margin:0" oninput="this.value=costFmt(this.value)">
+        <button class="btn sm pri" onclick="addStock(${p.id})">Beli stok</button></div></div>`).join('') : '<p class="muted">Belum ada produk. Tambahkan produk pertama Anda.</p>'}`, { active: 'products' });
+});
+function prodForm() {
+  const e = S.editing; S.prodImage = e?.image || null;
+  screen(e ? 'Ubah Produk' : 'Tambah Produk', `
+    <label>Nama produk</label><input id="pn" value="${esc(e?.name)}">
+    <label>Harga jual</label><div class="rpwrap"><span>Rp</span><input id="pp" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="18.000" value="${fmtNum(e?.price)}" oninput="this.value=fmtNum(this.value)"></div>
+    <small class="muted" style="display:block;margin:-4px 0 10px">Ketik angkanya saja. Contoh: 18000 otomatis menjadi 18.000</small>
+    <label>Stok tersedia</label><input id="ps" type="number" min="0" inputmode="numeric" placeholder="0" value="${e ? e.stock : ''}">
+    <label>Harga beli per unit</label><div class="rpwrap"><span>Rp</span><input id="pu" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="10.000" oninput="this.value=costFmt(this.value)"></div>
+    <small class="muted" style="display:block;margin:-4px 0 10px">${e ? 'Diisi hanya jika stok bertambah. Selisih stok tercatat otomatis di Keuangan.' : 'Stok awal tercatat otomatis di Keuangan sebagai uang keluar.'} Isi 0 jika tanpa biaya.</small>
+    <label>Kategori</label><select id="pc">${['Makanan', 'Minuman', 'Kerajinan', 'Lainnya'].map((c) => `<option ${e?.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select>
+    <label>Deskripsi</label><textarea id="pd" rows="2">${esc(e?.description)}</textarea>
+    <label>Foto produk</label><div class="imgrow"><div id="pimg">${imgBox(e?.image, e?.name?.[0] || '+', 'thumb')}</div><button class="btn sm" onclick="chooseProdImage()">Pilih gambar</button></div>
+    <button class="btn pri" onclick="saveProd()">Simpan produk</button>`, { back: "S.editing=null;go('products')", active: 'products' });
+}
+function editProd(id) { S.editing = window._prods.find((p) => p.id === id); prodForm(); }
+const addStock = safe(async (id) => {
+  const n = +$('#rs_' + id).value;
+  if (!Number.isInteger(n) || n < 1) throw new Error('Isi jumlah tambahan stok minimal 1');
+  const cost = unfmt($('#rc_' + id).value);
+  if (cost === '') throw new Error('Isi harga beli per unit (isi 0 jika tanpa biaya)');
+  const r = await api(`/shop/products/${id}/stock`, { method: 'POST', body: { add: n, unit_cost: cost } });
+  toast(`Stok sekarang ${r.stock}${r.recorded ? ', ' + rp(r.recorded) + ' tercatat di Keuangan' : ''}`); manage();
+});
+const chooseProdImage = safe(async () => {
+  const url = await uploadImage(); if (!url) return;
+  S.prodImage = url; $('#pimg').innerHTML = imgBox(url, '', 'thumb'); toast('Gambar siap, klik Simpan produk');
+});
+const saveProd = safe(async () => {
+  const body = { name: $('#pn').value, price: unfmt($('#pp').value), category: $('#pc').value, description: $('#pd').value, stock: $('#ps').value, unit_cost: unfmt($('#pu').value), image: S.prodImage };
+  await api(S.editing ? '/shop/products/' + S.editing.id : '/shop/products', { method: S.editing ? 'PUT' : 'POST', body });
+  S.editing = null; toast('Produk tersimpan'); manage();
+});
+const delProd = safe(async (id) => { if (!confirm('Hapus produk ini?')) return; await api('/shop/products/' + id, { method: 'DELETE' }); manage(); });
+
+// ---------- keuangan ----------
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmtDate = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const catOpts = (t, sel) => (S.finCats[t] || []).map((c) => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join('');
+S.fin = { month: todayStr().slice(0, 7), type: '' };
+S.finEdit = null; S.finCats = { masuk: [], keluar: [] }; S.pay = 'QRIS';
+
+async function finance() {
+  const f = S.fin, d = await api(`/finance?month=${f.month}&type=${f.type}`);
+  S.finCats = d.categories; window._fin = d.entries;
+  const sm = d.summary, cls = (t) => (t === 'masuk' ? 'in' : 'out');
+  const bars = (t, label) => d.by_category[t].length ? `<h2>${label}</h2><div class="box">${d.by_category[t].map((r) => `
+    <div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${esc(r.category)}</span><b class="${cls(t)}">${rp(r.total)}</b></div>
+    <div class="bar ${cls(t)}"><i style="width:${Math.round((r.total / sm[t]) * 100)}%"></i></div></div>`).join('')}</div>` : '';
+  const row = (e) => `<div class="box"><div style="display:flex;justify-content:space-between;gap:10px">
+      <div><b>${esc(e.category)}</b>${e.source !== 'manual' ? ' <span class="badge">Otomatis</span>' : ''}<br><small class="muted">${fmtDate(e.entry_date)}</small></div>
+      <b class="${cls(e.type)}" style="white-space:nowrap">${e.type === 'masuk' ? '+' : '−'}${rp(e.amount)}</b></div>
+    <p style="margin-top:6px">${e.description ? esc(e.description) : '<span class="muted">Tanpa keterangan</span>'}</p>
+    ${e.source !== 'pesanan' ? `<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" onclick="finForm(${e.id})">Ubah</button><button class="btn sm" onclick="finDelete(${e.id})">Hapus</button></div>` : ''}</div>`;
+  const net = sm.masuk - sm.keluar;
+  screen('Keuangan', `
+    <label for="fm">Bulan</label><input id="fm" type="month" value="${f.month}" onchange="S.fin.month=this.value||S.fin.month;go('finance')">
+    <div class="stats fin">
+      <div class="box"><small class="muted">Uang masuk</small><b class="in">${rp(sm.masuk)}</b></div>
+      <div class="box"><small class="muted">Uang keluar</small><b class="out">${rp(sm.keluar)}</b></div>
+      <div class="box"><small class="muted">Selisih bulan ini</small><b class="${net < 0 ? 'out' : 'in'}">${net < 0 ? '−' : ''}${rp(Math.abs(net))}</b></div>
+    </div>
+    <div class="box line" style="margin-top:10px"><span class="muted">Saldo catatan keseluruhan</span><b class="${sm.saldo_total < 0 ? 'out' : ''}">${sm.saldo_total < 0 ? '−' : ''}${rp(Math.abs(sm.saldo_total))}</b></div>
+    <button class="btn pri" onclick="finForm()">Catat transaksi</button>
+    <div style="display:flex;gap:8px"><button class="btn" onclick="finExport('${f.month}')">Unduh bulan ini (CSV)</button><button class="btn" onclick="finExport('')">Unduh semua (CSV)</button></div>
+    ${bars('masuk', 'Uang masuk per kategori')}${bars('keluar', 'Uang keluar per kategori')}
+    <h2>Riwayat</h2>
+    <div class="chips" style="margin-bottom:8px">${[['', 'Semua'], ['masuk', 'Uang masuk'], ['keluar', 'Uang keluar']].map(([v, l]) => `<button class="chip ${f.type === v ? 'on' : ''}" onclick="S.fin.type='${v}';go('finance')">${l}</button>`).join('')}</div>
+    ${d.entries.length ? d.entries.map(row).join('') : '<p class="muted" style="margin:16px 0;text-align:center">Belum ada catatan di bulan ini.</p>'}`, { active: 'finance' });
+}
+
+function finForm(id) {
+  const e = id ? window._fin.find((x) => x.id === id) : null, type = e?.type || 'keluar';
+  S.finEdit = e;
+  screen(e ? 'Ubah Catatan' : 'Catat Transaksi', `
+    <label>Jenis</label><select id="ft" onchange="$('#fc').innerHTML=catOpts(this.value)"><option value="masuk" ${type === 'masuk' ? 'selected' : ''}>Uang masuk</option><option value="keluar" ${type === 'keluar' ? 'selected' : ''}>Uang keluar</option></select>
+    <label>Nominal</label><div class="rpwrap"><span>Rp</span><input id="fa" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="50.000" value="${fmtNum(e?.amount)}" oninput="this.value=fmtNum(this.value)"></div>
+    <label>Kategori</label><select id="fc">${catOpts(type, e?.category)}</select>
+    <label>Tanggal</label><input id="fd" type="date" value="${e?.entry_date || todayStr()}">
+    <label>Keterangan</label><textarea id="fn" rows="3" maxlength="255" placeholder="Contoh: Beli tempe 10 kg di pasar">${esc(e?.description)}</textarea>
+    <button class="btn pri" onclick="finSave()">Simpan</button>
+    <button class="btn" onclick="go('finance')">Batal</button>`, { back: "go('finance')", active: 'finance' });
+}
+const finSave = safe(async () => {
+  const body = { type: $('#ft').value, amount: unfmt($('#fa').value), category: $('#fc').value, entry_date: $('#fd').value, description: $('#fn').value };
+  await api(S.finEdit ? '/finance/' + S.finEdit.id : '/finance', { method: S.finEdit ? 'PUT' : 'POST', body });
+  S.fin.month = body.entry_date.slice(0, 7); S.fin.type = '';
+  toast('Catatan disimpan'); finance();
+});
+const finExport = safe(async (month) => {
+  const r = await fetch('/api/finance/export' + (month ? '?month=' + month : ''), { headers: { Authorization: 'Bearer ' + S.token } });
+  if (!r.ok) throw new Error('Gagal mengunduh data keuangan');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(await r.blob()); a.download = `keuangan-lokamart-${month || 'semua'}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500); toast('File CSV diunduh');
+});
+const finDelete = safe(async (id) => {
+  if (!confirm('Hapus catatan ini?')) return;
+  await api('/finance/' + id, { method: 'DELETE' }); toast('Catatan dihapus'); finance();
+});
+
+boot();
+</script>
+</body>
+</html>
